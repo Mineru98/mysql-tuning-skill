@@ -1,6 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "mysql-tuning-skill",
+  "version": "1.0.0",
   "owner": {
     "name": "Mineru",
     "email": "mineru@usefullabs.co.kr"
@@ -8,9 +9,27 @@
   "plugins": [
     {
       "name": "mysql-tuning-skill",
-      "source": "./",
       "description": "MySQL 쿼리 성능 튜닝 및 최적화 스킬.",
-      "version": "1.0.0"
+      "source": "./skills/mysql-tuning-skill",
+      "category": "development"
+    },
+    {
+      "name": "jpa-mysql-tuning-skill",
+      "description": "JPA와 MySQL 연동 성능 튜닝 및 최적화 스킬.",
+      "source": "./skills/jpa-mysql-tuning-skill",
+      "category": "development"
+    },
+    {
+      "name": "sqlalchemy-mysql-tuning-skill",
+      "description": "SQLAlchemy와 MySQL 연동 성능 튜닝 및 최적화 스킬.",
+      "source": "./skills/sqlalchemy-mysql-tuning-skill",
+      "category": "development"
+    },
+    {
+      "name": "typeorm-mysql-tuning-skill",
+      "description": "TypeORM과 MySQL 연동 성능 튜닝 및 최적화 스킬.",
+      "source": "./skills/typeorm-mysql-tuning-skill",
+      "category": "development"
     }
   ]
 }
