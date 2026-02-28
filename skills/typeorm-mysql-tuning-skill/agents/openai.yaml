@@ -1,0 +1,6 @@
+interface:
+  display_name: "TypeORM MySQL Tuning"
+  short_description: "TypeORM + MySQL 성능 튜닝 및 최적화"
+
+policy:
+  allow_implicit_invocation: true
