@@ -36,6 +36,80 @@ claude plugin list
 
 ---
 
+### Codex에서 설치
+
+OpenAI Codex는 다음 경로에서 스킬을 자동으로 스캔합니다:
+
+| 경로 | 범위 |
+|------|------|
+| `$CWD/.agents/skills/` | 프로젝트 단위 |
+| `~/.agents/skills/` | 사용자 전역 |
+
+#### 방법 1: skill-installer로 설치
+
+```bash
+# Codex 채팅에서 skill-installer 사용
+$skill-installer install https://github.com/Mineru98/mysql-tuning-skill/tree/main/skills/mysql-tuning-skill
+```
+
+#### 방법 2: 수동 설치 (Git Clone)
+
+**Linux / macOS / Git Bash:**
+```bash
+# 저장소 클론
+git clone https://github.com/Mineru98/mysql-tuning-skill.git
+cd mysql-tuning-skill
+
+# 프로젝트에 설치 (프로젝트 내 사용자만 적용)
+mkdir -p .agents/skills
+cp -r skills/mysql-tuning-skill .agents/skills/
+
+# 또는 사용자 전역 설치 (모든 프로젝트에서 사용)
+mkdir -p ~/.agents/skills
+cp -r skills/mysql-tuning-skill ~/.agents/skills/
+```
+
+**Windows (PowerShell):**
+```powershell
+# 저장소 클론
+git clone https://github.com/Mineru98/mysql-tuning-skill.git
+cd mysql-tuning-skill
+
+# 프로젝트에 설치
+New-Item -ItemType Directory -Force -Path .agents\skills
+Copy-Item -Recurse skills\mysql-tuning-skill .agents\skills\
+
+# 또는 사용자 전역 설치
+New-Item -ItemType Directory -Force -Path $env:USERPROFILE\.agents\skills
+Copy-Item -Recurse skills\mysql-tuning-skill $env:USERPROFILE\.agents\skills\
+```
+
+#### ORM별 스킬 설치
+
+필요한 ORM 스킬만 선택해서 설치할 수 있습니다:
+
+```bash
+# JPA/Hibernate (Java/Kotlin, Spring Boot)
+cp -r skills/jpa-mysql-tuning-skill .agents/skills/
+
+# SQLAlchemy (Python)
+cp -r skills/sqlalchemy-mysql-tuning-skill .agents/skills/
+
+# TypeORM (Node.js/TypeScript)
+cp -r skills/typeorm-mysql-tuning-skill .agents/skills/
+```
+
+#### 스킬 비활성화 (삭제하지 않고)
+
+```toml
+# ~/.codex/config.toml
+[[skills.config]]
+path = "/path/to/mysql-tuning-skill/SKILL.md"
+enabled = false
+```
+
+---
+
 ### Cursor에서 설치
 
 Cursor는 다음 경로에서 스킬을 자동으로 로드합니다:
@@ -56,11 +130,11 @@ cd mysql-tuning-skill
 
 # 프로젝트에 설치 (프로젝트 내 사용자만 적용)
 mkdir -p .cursor/skills
-cp -r mysql-tuning-skill .cursor/skills/
+cp -r skills/mysql-tuning-skill .cursor/skills/
 
 # 또는 사용자 전역 설치 (모든 프로젝트에서 사용)
 mkdir -p ~/.cursor/skills
-cp -r mysql-tuning-skill ~/.cursor/skills/
+cp -r skills/mysql-tuning-skill ~/.cursor/skills/
 ```
 
 **Windows (PowerShell):**
@@ -71,11 +145,11 @@ cd mysql-tuning-skill
 
 # 프로젝트에 설치
 New-Item -ItemType Directory -Force -Path .cursor\skills
-Copy-Item -Recurse mysql-tuning-skill .cursor\skills\
+Copy-Item -Recurse skills\mysql-tuning-skill .cursor\skills\
 
 # 또는 사용자 전역 설치
 New-Item -ItemType Directory -Force -Path $env:USERPROFILE\.cursor\skills
-Copy-Item -Recurse mysql-tuning-skill $env:USERPROFILE\.cursor\skills\
+Copy-Item -Recurse skills\mysql-tuning-skill $env:USERPROFILE\.cursor\skills\
 ```
 
 #### 방법 2: GitHub 원격 규칙으로 설치
@@ -88,7 +162,7 @@ Copy-Item -Recurse mysql-tuning-skill $env:USERPROFILE\.cursor\skills\
 
 #### 방법 3: 직접 폴더 복사
 
-1. 이 저장소의 `mysql-tuning-skill` 폴더 전체를 복사
+1. 이 저장소의 `skills/mysql-tuning-skill` 폴더 전체를 복사
 2. `.cursor/skills/mysql-tuning-skill` 또는 `~/.cursor/skills/mysql-tuning-skill` 에 붙여넣기
 3. `SKILL.md` 및 `*.md` 레퍼런스 파일이 포함된 구조를 유지할 것
 
@@ -97,7 +171,7 @@ Copy-Item -Recurse mysql-tuning-skill $env:USERPROFILE\.cursor\skills\
 ## 사용 방법
 
 - **자동 적용**: MySQL 쿼리 성능, EXPLAIN, 인덱스, 조인 튜닝 등 관련 요청 시 에이전트가 자동으로 스킬을 적용합니다.
-- **수동 호출**: Cursor Agent 채팅에서 `/` 입력 후 `mysql-tuning` 검색하여 직접 호출할 수 있습니다.
+- **수동 호출**: Agent 채팅에서 `/` 입력 후 `mysql-tuning` 검색하여 직접 호출할 수 있습니다.
 
 ---
 
